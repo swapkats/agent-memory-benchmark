@@ -519,6 +519,8 @@ def root():
 @app.get("/{file_path:path}")
 def serve_file(file_path: str):
     from fastapi.responses import Response
+import utils.transport
+import utils.session
     # Serve output JSON files (transparently handles .json.gz, falls back to Blob)
     if file_path.startswith("outputs/"):
         target = _root / file_path
